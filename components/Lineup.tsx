@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { formatPrice, kits, type Kit } from "@/lib/products";
+import { formatPrice, kits, zones, type Kit } from "@/lib/products";
 import { useStore } from "./StoreProvider";
 import Reveal from "./Reveal";
 import { asset } from "@/lib/asset";
@@ -86,7 +86,7 @@ export default function Lineup() {
       <Reveal>
         <div className="flex flex-wrap items-end justify-between gap-6 border-b border-line pb-8">
           <div>
-            <span className="eyebrow text-safety">The Lineup · 07 Builds</span>
+            <span className="eyebrow text-safety">The Lineup · {kits.length} Builds</span>
             <h2 className="mt-3 font-display text-[clamp(2.5rem,6vw,5rem)] leading-[0.9]">
               Pick Your <span className="text-safety">Build</span>
             </h2>
@@ -98,11 +98,30 @@ export default function Lineup() {
         </div>
       </Reveal>
 
-      <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {kits.map((kit, i) => (
-          <KitCard key={kit.id} kit={kit} index={i} />
-        ))}
-      </div>
+      {zones.map((zone) => {
+        const group = kits.filter((k) => k.zone === zone);
+        if (group.length === 0) return null;
+        return (
+          <div key={zone} className="mt-16 first:mt-12">
+            <Reveal>
+              <div className="mb-6 flex items-center gap-4">
+                <span className="hazard-orange h-4 w-10 plate" />
+                <h3 className="font-display text-2xl leading-none sm:text-3xl">{zone}</h3>
+                <span className="mono text-[11px] uppercase tracking-widest text-muted">
+                  {group.length.toString().padStart(2, "0")}{" "}
+                  {group.length === 1 ? "build" : "builds"}
+                </span>
+                <span className="h-px flex-1 bg-line" />
+              </div>
+            </Reveal>
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {group.map((kit, i) => (
+                <KitCard key={kit.id} kit={kit} index={i} />
+              ))}
+            </div>
+          </div>
+        );
+      })}
     </section>
   );
 }

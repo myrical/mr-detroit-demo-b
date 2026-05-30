@@ -9,14 +9,12 @@ export default function Hero() {
       {/* Background image */}
       <div className="absolute inset-0">
         {/* Foam-covered car sits on the right; dark negative space on the left for the headline */}
+        {/* Mobile: contain so the whole car is visible (zoomed out); Desktop: cover */}
         <img
           src={asset("/images/hero.png")}
           alt="Foam-covered car being detailed in a Detroit garage"
-          className="h-full w-full object-cover"
-          style={{
-            objectPosition: "right center",
-            filter: "contrast(1.05) saturate(1.06)",
-          }}
+          className="h-full w-full object-contain object-top sm:object-cover sm:object-right"
+          style={{ filter: "contrast(1.05) saturate(1.06)" }}
         />
         {/* Scrim: reinforce the dark left behind the text, keep the car clear on the right */}
         <div className="absolute inset-0 bg-gradient-to-r from-ink from-10% via-ink/35 via-55% to-transparent to-95%" />

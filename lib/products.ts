@@ -1,3 +1,17 @@
+export type Zone =
+  | "Exterior"
+  | "Interior"
+  | "Wheels & Tires"
+  | "Tools & Accessories";
+
+// Display order for the lineup category groups.
+export const zones: Zone[] = [
+  "Exterior",
+  "Interior",
+  "Wheels & Tires",
+  "Tools & Accessories",
+];
+
 export type Kit = {
   id: string;
   station: string; // assembly-line station number
@@ -6,7 +20,7 @@ export type Kit = {
   price: number;
   image: string;
   accent: string; // hex accent pulled from the label art
-  zone: "Exterior" | "Interior" | "Wheels & Tires";
+  zone: Zone;
   pieces: number;
   includes: string[];
   rating: number;
@@ -147,6 +161,63 @@ export const kits: Kit[] = [
     ],
     rating: 4.9,
     reviews: 141,
+  },
+  {
+    id: "union-mitt",
+    station: "08",
+    name: "Union Mitt",
+    subtitle: "Chenille Microfiber Wash Mitt",
+    price: 14.99,
+    image: "/images/single-foam-blaster.jpg",
+    accent: "#ffc400",
+    zone: "Tools & Accessories",
+    pieces: 1,
+    includes: [
+      "Plush chenille microfiber",
+      "Scratch-free deep pile",
+      "Elastic cuff, fits any hand",
+      "Machine washable",
+    ],
+    rating: 4.8,
+    reviews: 521,
+  },
+  {
+    id: "the-vault",
+    station: "09",
+    name: "The Vault",
+    subtitle: "Premium Wash Bucket + Grit Guard",
+    price: 29.99,
+    image: "/images/single-bucket.jpg",
+    accent: "#19e3ff",
+    zone: "Tools & Accessories",
+    pieces: 2,
+    includes: [
+      "3.5-gallon wash bucket",
+      "Mr Detroit branded",
+      "Grit Guard insert",
+      "Heavy-duty handle",
+    ],
+    rating: 4.9,
+    reviews: 376,
+  },
+  {
+    id: "pit-crew",
+    station: "10",
+    name: "Pit Crew",
+    subtitle: "Applicator Pad Set",
+    price: 9.99,
+    image: "/images/single-applicator.jpg",
+    accent: "#b6ff2e",
+    zone: "Tools & Accessories",
+    pieces: 2,
+    includes: [
+      "2x foam applicator pads",
+      "For wax, sealant & dressing",
+      "Streak-free finish",
+      "Reusable & washable",
+    ],
+    rating: 4.7,
+    reviews: 244,
   },
 ];
 
